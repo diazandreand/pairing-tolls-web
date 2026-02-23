@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazz Store Pairing IMEI & Software Solution</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary: #3b82f6;
+            --accent: #06b6d4;
+            --bg-dark: #020617;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #canvas-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+            border-color: var(--primary);
+        }
+
+        select option { background-color: #0f172a; color: white; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-particles"></canvas>
+
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto glass rounded-full px-8 py-4 flex justify-between items-center border border-white/5">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="p-2 bg-blue-600 rounded-lg group-hover:rotate-12 transition-transform shadow-lg shadow-blue-500/20">
+                    <i class="fas fa-bolt-lightning text-white"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight uppercase">Yazz <span class="text-blue-500">Store</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 text-sm font-bold uppercase tracking-widest">
+                <a href="#harga" class="hover:text-blue-400 transition-colors">Layanan</a>
+                <a href="#order" class="hover:text-blue-400 transition-colors">Order</a>
+                <button onclick="toggleAdminLogin()" class="opacity-30 hover:opacity-100 transition-opacity">
+                    <i class="fas fa-terminal"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-5xl text-center">
+            <div data-aos="fade-down" class="mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full glass border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Sistem Online 2026
+            </div>
+            <h1 data-aos="zoom-out" class="text-6xl md:text-8xl font-extrabold mb-8 leading-none tracking-tighter">
+                Premium <br> <span class="gradient-text">IMEI Solution.</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                Pendaftaran IMEI Bea Cukai & Unblock Signal instan dengan protokol keamanan terenkripsi dan garansi penuh.
+            </p>
+            <div data-aos="fade-up" data-aos-delay="400" class="flex flex-wrap gap-5 justify-center">
+                <a href="#harga" class="px-10 py-5 bg-blue-600 rounded-2xl font-bold hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] transition-all flex items-center gap-3 uppercase text-sm tracking-widest">
+                    Katalog Layanan <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+                <a href="https://wa.me/6285171676931" class="px-10 py-5 glass rounded-2xl font-bold hover:bg-white/5 transition-all uppercase text-sm tracking-widest">
+                    Technical Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="harga" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-20" data-aos="fade-up">
+            <h2 class="text-4xl font-black mb-4 uppercase tracking-widest">Service Catalog</h2>
+            <div class="h-1.5 w-24 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+        <div id="serviceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+    </section>
+
+    <section id="order" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12 items-start">
+            <div class="lg:col-span-2 space-y-6" data-aos="fade-right">
+                <div class="glass p-8 rounded-[2.5rem] border-blue-500/20">
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-3">
+                        <i class="fas fa-circle-check text-blue-500"></i> Ketentuan Order
+                    </h3>
+                    <ul class="space-y-5 text-sm">
+                        <li class="flex gap-4 text-gray-400 hover:text-white transition cursor-default">
+                            <i class="fas fa-microchip text-blue-500 mt-1"></i>
+                            <span>Nomor modem wajib tersedia di perangkat.</span>
+                        </li>
+                        <li class="flex gap-4 text-gray-400 hover:text-white transition cursor-default">
+                            <i class="fas fa-unlock-alt text-blue-500 mt-1"></i>
+                            <span>Pastikan SIM Lock tidak terkunci.</span>
+                        </li>
+                        <li class="flex gap-4 text-gray-400 hover:text-white transition cursor-default">
+                            <i class="fas fa-sim-card text-blue-500 mt-1"></i>
+                            <span>Wajib menggunakan IMEI SIM Fisik (Bukan eSIM).</span>
+                        </li>
+                        <li class="flex gap-4 text-gray-400 hover:text-white transition cursor-default">
+                            <i class="fas fa-fingerprint text-blue-500 mt-1"></i>
+                            <span>IMEI harus original (Bukan hasil suntikan).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 glass p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-10">Formulir Pesanan</h3>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Nama Pelanggan</label>
+                        <input type="text" id="inputNama" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl focus:border-blue-500 outline-none transition" placeholder="Masukkan nama...">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Pilih Layanan</label>
+                        <select id="inputLayanan" class="w-full bg-slate-900 border border-white/10 p-4 rounded-2xl focus:border-blue-500 outline-none transition cursor-pointer">
+                            </select>
+                    </div>
+                </div>
+                <div class="space-y-2 mb-10">
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">IMEI Perangkat (15 Digit)</label>
+                    <input type="text" id="inputIMEI" maxlength="15" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-blue-500 outline-none transition font-mono text-2xl tracking-[0.2em] text-blue-400" placeholder="35XXXXXXXXXXXXX">
+                </div>
+                <button onclick="kirimOrder()" id="btnOrder" class="w-full py-5 bg-blue-600 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-500 transition-all flex items-center justify-center gap-3 shadow-lg shadow-blue-600/20">
+                    Kirim ke WhatsApp <i class="fab fa-whatsapp text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.3em]">
+        &copy; 2026 Diaz Soft-Dev &bull; All Rights Reserved
+    </footer>
+
+    <div id="adminModal" class="fixed inset-0 z-[100] bg-black/95 hidden backdrop-blur-md flex items-center justify-center p-6">
+        <div class="bg-slate-900 border border-white/10 p-10 rounded-[2.5rem] w-full max-w-md">
+            <h3 class="text-xl font-bold mb-8 text-center uppercase tracking-widest text-blue-500">Security Access</h3>
+            <input type="password" id="adminPass" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl mb-8 text-center text-3xl tracking-[0.5em] outline-none" placeholder="****">
+            <div class="flex gap-4">
+                <button onclick="loginAdmin()" class="flex-1 py-4 bg-blue-600 rounded-2xl font-bold">LOGIN</button>
+                <button onclick="toggleAdminLogin()" class="flex-1 py-4 bg-white/10 rounded-2xl font-bold">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminView" class="fixed inset-0 z-[110] bg-slate-950 hidden overflow-y-auto custom-scrollbar font-sans text-white">
+        <div class="flex flex-col lg:flex-row min-h-screen">
+            <aside class="w-full lg:w-72 bg-slate-900/50 backdrop-blur-xl border-r border-white/5 p-8 flex flex-col">
+                <div class="mb-10 flex items-center gap-3">
+                    <div class="p-2 bg-blue-600 rounded-lg shadow-lg shadow-blue-500/20">
+                        <i class="fas fa-user-shield text-white"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-tighter uppercase italic">Control<span class="text-blue-500 text-sm not-italic ml-1">v2.0</span></span>
+                </div>
+                
+                <nav class="space-y-2 flex-1">
+                    <button onclick="switchAdminTab('stats')" id="btn-tab-stats" class="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-blue-600 text-white font-bold text-sm transition-all shadow-lg shadow-blue-600/20">
+                        <i class="fas fa-chart-pie w-5"></i> Dashboard
+                    </button>
+                    <button onclick="switchAdminTab('services')" id="btn-tab-services" class="w-full flex items-center gap-4 px-5 py-4 rounded-2xl hover:bg-white/5 text-gray-400 font-bold text-sm transition-all">
+                        <i class="fas fa-layer-group w-5"></i> Kelola Layanan
+                    </button>
+                </nav>
+
+                <button onclick="location.reload()" class="mt-auto w-full flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-red-500/10 text-red-500 font-bold text-xs uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all">
+                    <i class="fas fa-power-off"></i> Keluar Sistem
+                </button>
+            </aside>
+
+            <main class="flex-1 p-6 lg:p-12 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent">
+                
+                <div id="admin-tab-stats" class="">
+                    <div class="mb-12">
+                        <h2 class="text-4xl font-black mb-2">Statistik Sistem</h2>
+                        <p class="text-gray-500 font-medium">Ringkasan operasional Yazz Store saat ini.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="glass p-8 rounded-[2rem] border-white/5 relative overflow-hidden group">
+                            <p class="text-[10px] font-black text-blue-500 uppercase tracking-widest mb-4">Total Item</p>
+                            <h3 id="statTotal" class="text-5xl font-black tracking-tighter">0</h3>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] border-green-500/10 relative overflow-hidden group">
+                            <p class="text-[10px] font-black text-green-500 uppercase tracking-widest mb-4">Aktif/Online</p>
+                            <h3 id="statOnline" class="text-5xl font-black tracking-tighter text-green-400">0</h3>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] border-red-500/10 relative overflow-hidden group">
+                            <p class="text-[10px] font-black text-red-500 uppercase tracking-widest mb-4">Offline</p>
+                            <h3 id="statOffline" class="text-5xl font-black tracking-tighter text-red-400">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="glass p-10 rounded-[2.5rem] border-orange-500/20 flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-2">Emergency Maintenance</h4>
+                            <p class="text-gray-400 text-sm">Matikan/Hidupkan seluruh layanan sekaligus.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <button onclick="massToggle(true)" class="px-8 py-4 bg-green-600 rounded-2xl font-black text-[10px] uppercase tracking-widest">All Online</button>
+                            <button onclick="massToggle(false)" class="px-8 py-4 bg-red-600 rounded-2xl font-black text-[10px] uppercase tracking-widest">All Offline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-tab-services" class="hidden">
+                    <div class="glass p-10 rounded-[2.5rem] border-blue-500/20 mb-10">
+                        <h4 class="text-xs font-black text-blue-500 uppercase tracking-[0.3em] mb-8">Tambah Layanan Baru</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <input type="text" id="newSName" placeholder="Nama Layanan" class="bg-white/5 p-4 rounded-xl border border-white/10 outline-none">
+                            <input type="text" id="newSPrice" placeholder="Harga (ex: 200cd)" class="bg-white/5 p-4 rounded-xl border border-white/10 outline-none">
+                            <select id="newSIcon" class="bg-slate-900 p-4 rounded-xl border border-white/10 outline-none">
+                                <option value="fa-signal">Signal</option>
+                                <option value="fa-bolt-lightning">Flash</option>
+                                <option value="fa-shield-halved">Shield</option>
+                                <option value="fa-link-slash">Link</option>
+                                <option value="fa-laptop-code">Software</option>
+                            </select>
+                            <button onclick="saveService()" class="bg-blue-600 rounded-xl font-bold p-4 hover:bg-blue-500 transition">SAVE ITEM</button>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-[2.5rem] border-white/5 overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-white/5 text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">
+                                <tr>
+                                    <th class="px-8 py-6">Informasi Layanan</th>
+                                    <th class="px-8 py-6 text-center">Status</th>
+                                    <th class="px-8 py-6 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminServiceList" class="divide-y divide-white/5">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Particles Animation
+        const canvas = document.getElementById('canvas-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        class Particle {
+            constructor() { this.reset(); }
+            reset() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 1.5; this.speedX = Math.random() * 0.4 - 0.2; this.speedY = Math.random() * 0.4 - 0.2; this.opacity = Math.random() * 0.3; }
+            update() { this.x += this.speedX; this.y += this.speedY; if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset(); }
+            draw() { ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+        }
+        function init() { particles = []; for(let i=0; i<70; i++) particles.push(new Particle()); }
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        window.addEventListener('resize', resize); resize(); init(); animate();
+
+        // Data & Logic
+        const INITIAL_DB = [
+            { id: 1, name: "BC 13p,13pm,14,14p,14pm", price: "290cd", online: true, icon: "fa-signal" },
+            { id: 2, name: "BC 15p,15pm,16,16p,16pm", price: "470cd", online: true, icon: "fa-bolt-lightning" },
+            { id: 3, name: "BC X,11,11p,12,12p,12pm,13", price: "180cd", online: true, icon: "fa-shield-halved" },
+            { id: 4, name: "Pairing Imei 1bln Garansi", price: "12cd", online: true, icon: "fa-link-slash" },
+            { id: 7, name: "Bypass Micloud Xiaomi", price: "12cd", online: false, icon: "fa-laptop-code" }
+        ];
+
+        let services = JSON.parse(localStorage.getItem('diaz_pro_v1')) || INITIAL_DB;
+
+        function render() {
+            const grid = document.getElementById('serviceGrid');
+            const select = document.getElementById('inputLayanan');
+            const adminList = document.getElementById('adminServiceList');
+            
+            let onlineCount = 0;
+            let offlineCount = 0;
+
+            grid.innerHTML = ''; 
+            select.innerHTML = '<option value="" disabled selected>-- Pilih Layanan --</option>'; 
+            adminList.innerHTML = '';
+
+            services.forEach((s) => {
+                if(s.online) onlineCount++; else offlineCount++;
+
+                // 1. Render Katalog (User View)
+                grid.innerHTML += `
+                    <div class="glass p-8 rounded-[2.5rem] card-hover ${!s.online ? 'opacity-30 grayscale' : ''}" data-aos="fade-up">
+                        <div class="w-14 h-14 ${s.online ? 'bg-blue-600/20 text-blue-400' : 'bg-white/5 text-gray-500'} rounded-2xl flex items-center justify-center mb-6 border border-white/10 shadow-inner">
+                            <i class="fas ${s.icon} text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-2 text-lg leading-snug">${s.name}</h4>
+                        <div class="text-2xl font-black ${s.online ? 'text-blue-400' : 'text-gray-500'} mb-8 tracking-tight">${s.price}</div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-black tracking-[0.2em] ${s.online ? 'text-green-500' : 'text-red-500'} uppercase">
+                                ● ${s.online ? 'Server Online' : 'Server Offline'}
+                            </span>
+                            ${s.online ? `<a href="#order" onclick="setService('${s.name}')" class="text-[10px] font-bold text-blue-400 border border-blue-400/30 px-5 py-2 rounded-full hover:bg-blue-400 hover:text-white transition-all uppercase">Pilih</a>` : ''}
+                        </div>
+                    </div>`;
+
+                // 2. Render Form Dropdown
+                if(s.online) {
+                    const opt = document.createElement('option');
+                    opt.value = s.name;
+                    opt.textContent = `${s.name} (${s.price})`;
+                    select.appendChild(opt);
+                }
+
+                // 3. Render Admin List
+                adminList.innerHTML += `
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="px-8 py-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500"><i class="fas ${s.icon}"></i></div>
+                                <span class="font-bold text-sm">${s.name}</span>
+                            </div>
+                        </td>
+                        <td class="px-8 py-5 text-center">
+                            <button onclick="toggleStatus(${s.id})" class="px-4 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${s.online ? 'border-green-500 text-green-500' : 'border-red-500 text-red-500'}">
+                                ${s.online ? 'Online' : 'Offline'}
+                            </button>
+                        </td>
+                        <td class="px-8 py-5 text-right">
+                            <button onclick="deleteService(${s.id})" class="text-gray-500 hover:text-red-500 transition"><i class="fas fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+
+            document.getElementById('statTotal').innerText = services.length;
+            document.getElementById('statOnline').innerText = onlineCount;
+            document.getElementById('statOffline').innerText = offlineCount;
+
+            localStorage.setItem('diaz_pro_v1', JSON.stringify(services));
+        }
+
+        // Tab Switching Logic
+        function switchAdminTab(tab) {
+            document.getElementById('admin-tab-stats').classList.add('hidden');
+            document.getElementById('admin-tab-services').classList.add('hidden');
+            document.getElementById('btn-tab-stats').classList.remove('bg-blue-600', 'text-white');
+            document.getElementById('btn-tab-services').classList.remove('bg-blue-600', 'text-white');
+            
+            document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+            document.getElementById('btn-tab-' + tab).classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Helper functions
+        function setService(name) { document.getElementById('inputLayanan').value = name; }
+        function toggleAdminLogin() { document.getElementById('adminModal').classList.toggle('hidden'); }
+        
+        function loginAdmin() { 
+            if(document.getElementById('adminPass').value === "0000") { 
+                document.getElementById('adminModal').classList.add('hidden'); 
+                document.getElementById('adminView').classList.remove('hidden'); 
+                render();
+            } else { 
+                Swal.fire('Denied', 'Password Salah', 'error'); 
+            } 
+        }
+        
+        function saveService() {
+            const n = document.getElementById('newSName').value;
+            const p = document.getElementById('newSPrice').value;
+            const ic = document.getElementById('newSIcon').value;
+            if(n && p) {
+                services.push({ id: Date.now(), name: n, price: p, icon: ic, online: true });
+                render();
+                document.getElementById('newSName').value = '';
+                document.getElementById('newSPrice').value = '';
+                Swal.fire('Success', 'Layanan ditambahkan', 'success');
+            }
+        }
+
+        function toggleStatus(id) { 
+            const idx = services.findIndex(s => s.id === id); 
+            services[idx].online = !services[idx].online; 
+            render(); 
+        }
+
+        function massToggle(status) {
+            services.forEach(s => s.online = status);
+            render();
+            Swal.fire('Updated', `Semua layanan ${status ? 'Online' : 'Offline'}`, 'info');
+        }
+
+        function deleteService(id) { 
+            Swal.fire({
+                title: 'Hapus?',
+                text: "Layanan akan dihapus permanen.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Ya, Hapus'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    services = services.filter(s => s.id !== id);
+                    render();
+                }
+            })
+        }
+
+        function kirimOrder() {
+            const n = document.getElementById('inputNama').value;
+            const l = document.getElementById('inputLayanan').value;
+            const im = document.getElementById('inputIMEI').value;
+            if(!n || !l || im.length < 15) return Swal.fire('Error', 'Lengkapi data formulir', 'error');
+            
+            const msg = `Halo Admin Diaz!%0A%0A*ORDER REQUEST*%0A━━━━━━━━━━━━━━%0A👤 Nama: ${n}%0A🛠 Layanan: ${l}%0A📱 IMEI: ${im}%0A━━━━━━━━━━━━━━%0A_Saya setuju dengan S&K yang berlaku._`;
+            window.open(`https://wa.me/6285171676931?text=${msg}`, '_blank');
+        }
+
+        render();
+    </script>
+</body>
+</html>
